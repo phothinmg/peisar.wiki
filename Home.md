@@ -1,4 +1,9 @@
-# PEISAR
+<div align="center">
+  <h1>Peisar</h1>
+  <p>A practical Markdown parser written in Rust</p>
+</div>
+
+---
 
 ## Overview
 
@@ -25,4 +30,16 @@ The Markdown processing pipeline in peisar follows a clear sequence:
 - **Markdown Parsing:** The remaining Markdown content is parsed into an Abstract Syntax Tree (AST). This step includes handling CommonMark, GFM extensions, and Kramdown attributes.
 - **AST Transformation (Optional):** Registered AST visitors can modify the AST before rendering.
 - **HTML Rendering:** The final AST is rendered into an HTML string.
+
+## Features
+
+- CommonMark blocks and inlines, including HTML and reference links
+- GFM tables, strikethrough, task lists, and autolinks
+- Kramdown block attributes such as `{:#intro .lead key="value"}`
+- YAML front matter, returned separately from rendered Markdown
+- Source spans on every AST node
+- AST visitors and during-parse extension hooks
+- A native N-API Node.js addon with generated TypeScript declarations
+- A Rust library (`rlib`) with public module paths for the parser, renderer,
+  and high-level document APIs
 
