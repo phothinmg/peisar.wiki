@@ -22,5 +22,7 @@ Stages:
 The Markdown processing pipeline in peisar follows a clear sequence:
 
 - **Front Matter Extraction:** If present, YAML front matter is parsed and separated from the Markdown content.
-- **
+- **Markdown Parsing:** The remaining Markdown content is parsed into an Abstract Syntax Tree (AST). This step includes handling CommonMark, GFM extensions, and Kramdown attributes.
+- **AST Transformation (Optional):** Registered AST visitors can modify the AST before rendering.
+- **HTML Rendering:** The final AST is rendered into an HTML string.
 
