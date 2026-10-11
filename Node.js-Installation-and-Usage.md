@@ -117,5 +117,84 @@ placeholder `pos` is sufficient.
 
 #### 1.2.3 Plugins
 
-New method `usePlugin` , that can use above methods (`useVisitor`,`useParser`) in single method since 
+New method `usePlugin` , that can use above methods (`useVisitor`,`useParser`) in single method since `v1.0.1`.
 
+```js
+const content = "# Hello\nSee [[Some Page]].";
+const document = new Peisar(content, { fragment: true });
+const zero = { line: 0, column: 0, offset: 0 };
+
+document.usePlugin({
+  visitBlock([block]) {
+    if (block.type === "Heading") {
+      return { replaceWith: [{ ...block, level: 2 }] };
+    }
+    return { recurse: true };
+  },
+  parseInline([{ rest }]) {
+    if (!rest.startsWith("[[")) return;
+    const close = rest.indexOf("]]");
+    if (close === -1) return;
+    const target = rest.slice(2, close);
+    return {
+      inline: {
+        type: "Link",
+        text: [
+          { type: "Text", value: target, pos: { start: zero, end: zero } },
+        ],
+        url: `/wiki/${target.replaceAll(" ", "_")}`,
+        autolink: false,
+        pos: { start: zero, end: zero },
+      },
+      consumed: close + 2,
+    };
+  },
+});
+
+console.log(document.html);
+// <h2>Hello</h2>
+// <p>See <a href="/wiki/Some_Page">Some Page</a>.</p>
+```
+
+## 2. YAML parser and Front matter
+
+`yamlParser` parses a YAML document into a JSON-compatible value and `frontmatter` parses markdown body and YAML metadata from raw markdown contents.
+
+__Types:__
+
+```ts
+/** Parses a YAML document into a JSON-compatible value. */
+declare function yamlParser(yamlStr: string): Record<string, any>
+
+/** The Markdown body and YAML metadata parsed from a front-matter document. */
+declare function frontmatter(content: string): FrontmatterResult
+
+interface FrontmatterResult {
+  /** Markdown source after the leading YAML front matter is removed. */
+  pureMarkdownContent: string
+  /** Deserialized YAML front matter, or `null` when no front matter exists. */
+  yamlData?: Record<string, any>
+}
+```
+
+`frontmatter`
+
+```js
+const mdText = `---
+title: Hello
+tags:
+  - docs
+---
+
+# Hello`;
+
+const parsed = frontmatter(mdText);
+
+console.log(parsed);
+/*
+{
+  pureMarkdownContent: '# Hello',
+  yamlData: { title: 'Hello', tags: [ 'docs' ] }
+}
+ */
+```
