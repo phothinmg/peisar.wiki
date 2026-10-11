@@ -1,0 +1,1 @@
+Peisar is a Markdown parser and HTML renderer written in Rust with [Node.js](http://node.js/) N-API bindings.It covers installation for both [Node.js](http://node.js/) and Rust environments, explains how to build the project locally, outlines default options, and provides minimal examples for common use cases.
