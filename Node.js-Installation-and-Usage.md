@@ -115,3 +115,7 @@ least one character; a missing or zero `consumed` value declines the result.
 Peisar recomputes the source span of a hook-returned node, so a complete
 placeholder `pos` is sufficient.
 
+#### 1.2.3 Plugins
+
+New method `usePlugin` , that can use above methods (`useVisitor`,`useParser`) in single method since 
+
