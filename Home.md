@@ -7,19 +7,43 @@
 
 ## Overview
 
+Peisar is a high-performance Markdown parser and HTML renderer implemented in Rust with native Node.js N-API bindings and WebAssembly support, utilized by software developers and static-site builders.
 
-`peisar` is a Rust Markdown parser and HTML renderer, offering native [Node.js](http://node.js/) bindings through N-API. It processes Markdown content, including GitHub Flavored Markdown (GFM) and Kramdown block attributes, extracts YAML front matter, and generates an Abstract Syntax Tree (AST) which can then be rendered to HTML. The project also provides extensibility points through AST visitors and custom parser hooks.
+## Key Technologies
+
+- Rust
+- Node.js
+- N-API
+- WebAssembly
+- WASI
+- TypeScript
+- GitHub Actions
+- Serde
+
+## Top-Level Structure
+
+- `src/`: Core Rust source code
+- `package.json`: Node.js package manifest
+- `Cargo.toml`: Rust workspace and dependencies
+- `bench/`: Performance benchmarking harness
+- `docs/`: Documentation and static assets
+- `scripts/`: Build and automation shell scripts
+- `Cargo.lock`: Locked Rust dependency graph
+- `.github/workflows/`: CI/CD automation pipelines
 
 
-## Features
 
-- CommonMark blocks and inlines, including HTML and reference links
-- GFM tables, strikethrough, task lists, and autolinks
-- Kramdown block attributes such as `{:#intro .lead key="value"}`
-- YAML front matter, returned separately from rendered Markdown
-- Source spans on every AST node
-- AST visitors and during-parse extension hooks
-- A native N-API Node.js addon with generated TypeScript declarations
-- A Rust library (`rlib`) with public module paths for the parser, renderer,
-  and high-level document APIs
+## Key Concepts
 
+- **CommonMark**: Standard Markdown block and inline spec
+- **GFM**: GitHub Flavored Markdown extensions (tables, task lists)
+- **Kramdown**: Block attribute injection syntax
+- **YAML Front Matter**: Document metadata extraction
+- **AST Visitors**: Post-parse syntax tree transformation callbacks
+- **Parser Hooks**: Custom pre-parse syntax matchers
+- **N-API**: Node.js native Rust addon integration layer
+- **WASI**: WebAssembly System Interface target layer
+- **PeisarCache**: Filesystem-backed page and asset cache
+- **Theme-Package**: Validated theme configuration and assets
+- **PluginFactory**: Unified Rust extension trait for plugins
+- **Agent Skills**: AI coding assistant package integrations
